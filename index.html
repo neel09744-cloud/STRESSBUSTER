@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiet Space for Shriyu 🌿</title>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --accent-teal: #2dd4bf;
+            --soft-indigo: #818cf8;
+            --text-slate: #cbd5e1;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: #020617;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+        }
+
+        #phone-frame {
+            width: 100%;
+            max-width: 375px;
+            height: 100%;
+            max-height: 812px;
+            background: var(--bg-dark);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 40px rgba(0,0,0,0.9);
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 35px;
+            text-align: center;
+            z-index: 5;
+        }
+
+        .slide.active { display: flex; animation: slideFade 0.7s ease-out; }
+        @keyframes slideFade { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        h2 { color: var(--accent-teal); margin-bottom: 20px; font-size: 1.3rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+        p { color: var(--text-slate); margin-bottom: 25px; line-height: 1.8; font-size: 0.9rem; }
+
+        .btn {
+            background: transparent;
+            color: var(--accent-teal);
+            border: 1.5px solid var(--accent-teal);
+            padding: 14px 25px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 12px;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+        }
+        .btn:active { transform: scale(0.98); background: rgba(45, 212, 191, 0.1); }
+
+        /* Digital Hug Pulse */
+        .hug-circle {
+            width: 80px;
+            height: 80px;
+            background: var(--soft-indigo);
+            border-radius: 50%;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px var(--soft-indigo);
+            animation: pulse 2.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; box-shadow: 0 0 0 0 rgba(129, 140, 248, 0.7); }
+            70% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 0 20px rgba(129, 140, 248, 0); }
+            100% { transform: scale(1); opacity: 0.8; box-shadow: 0 0 0 0 rgba(129, 140, 248, 0); }
+        }
+
+        #progress-bar {
+            position: absolute;
+            top: 0; left: 0; height: 4px;
+            background: linear-gradient(to right, var(--accent-teal), var(--soft-indigo));
+            width: 0%;
+            transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+<div id="phone-frame">
+    <div id="progress-bar"></div>
+
+    <div class="slide active" id="s1">
+        <h2>Reset.</h2>
+        <p>You don't have to talk. You don't even have to smile. Just sit here for a second.</p>
+        <button class="btn" onclick="go(2, 15)">Okay</button>
+    </div>
+
+    <div class="slide" id="s2">
+        <h2>The Passing Storm</h2>
+        <p>Your stress is like a storm passing through. It's loud and it's dark, but you are the sky. The sky remains even after the storm leaves.</p>
+        <p style="font-size: 0.8rem; opacity: 0.6;">You are not the stress. You are the one experiencing it.</p>
+        <button class="btn" onclick="go(3, 30)">Next</button>
+    </div>
+
+    <div class="slide" id="s3">
+        <h2>It's Okay to be Off.</h2>
+        <p>I’m not waiting for you to "get better" so I can talk to you. I’m happy to be with you while you’re "off" too.</p>
+        <button class="btn" onclick="go(4, 45)">I appreciate that</button>
+    </div>
+
+    <div class="slide" id="s4">
+        <div class="hug-circle"></div>
+        <h2>A Digital Hug</h2>
+        <p>I can't be there to hold you, but imagine this pulse is me just sitting next to you. No questions asked.</p>
+        <button class="btn" onclick="go(5, 60)">I feel it</button>
+    </div>
+
+    <div class="slide" id="s5">
+        <h2>Zoom Out.</h2>
+        <p>The thing stressing you out today? It feels huge now. But in a year, it will just be a tiny blip you barely remember.</p>
+        <p>Don't let a temporary feeling steal your peace forever.</p>
+        <button class="btn" onclick="go(6, 75)">You're right</button>
+    </div>
+
+    <div class="slide" id="s6">
+        <h2>One Small Thing.</h2>
+        <p>What is one tiny thing you can do for yourself in the next 5 minutes? <br><br>Put on socks? Wash your face? Lie down? <br><br>Do just that one thing.</p>
+        <button class="btn" onclick="go(7, 90)">I'll do it</button>
+    </div>
+
+    <div class="slide" id="s7">
+        <h2>I'm in your corner.</h2>
+        <p>You’re doing a great job at a very difficult day. I’m proud of you for just getting through it.</p>
+        <p style="color: var(--soft-indigo); font-weight: bold;">Whenever you're ready, I'm here. No pressure to reply.</p>
+        <button class="btn" style="background: var(--accent-teal); color: var(--bg-dark);" onclick="location.reload()">Start the Peace Again ↻</button>
+    </div>
+
+</div>
+
+<script>
+    function go(slideNum, progress) {
+        document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+        document.getElementById('s' + slideNum).classList.add('active');
+        document.getElementById('progress-bar').style.width = progress + '%';
+    }
+</script>
+
+</body>
+</html>
